@@ -1,0 +1,15 @@
+btp-terraform-setup/.terraform/
+btp-terraform-setup/.terraform.lock.hcl
+btp-terraform-setup/tfvars.json
+btp-terraform-setup/terraform.tfstate
+btp-terraform-setup/terraform.tfstate.backup
+node_modules/
+dist/
+.scp/
+.env
+Makefile*.mta
+mta_archives
+mta-*
+resources
+archive.zip
+.*_mta_build_tmp
