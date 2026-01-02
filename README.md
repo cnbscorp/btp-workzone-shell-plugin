@@ -1,36 +1,42 @@
-## Application Details
-|               |
-| ------------- |
-|**Generation Date and Time**<br>Tue Dec 30 2025 12:48:42 GMT+0000 (Coordinated Universal Time)|
-|**App Generator**<br>SAP Fiori Application Generator|
-|**App Generator Version**<br>1.20.0|
-|**Generation Platform**<br>SAP Business Application Studio|
-|**Template Used**<br>Basic|
-|**Service Type**<br>None|
-|**Service URL**<br>N/A|
-|**Module Name**<br>shellplugin|
-|**Application Title**<br>App Title|
-|**Namespace**<br>mrt|
-|**UI5 Theme**<br>sap_horizon|
-|**UI5 Version**<br>1.143.2|
-|**Enable Code Assist Libraries**<br>False|
-|**Enable TypeScript**<br>False|
-|**Add Eslint configuration**<br>False|
+# SAP BTP Workzone Shell Plugin 
 
-## shellplugin
+## Deploy resources via Terraform
 
-An SAP Fiori application.
-
-### Starting the generated app
-
--   This app has been generated using the SAP Fiori tools - App Generator, as part of the SAP Fiori tools suite.  To launch the generated application, run the following from the generated application root folder:
-
+* Navigate into the terraform repo ```cd btp-terraform-setup```
+* Initialize the terraform repo ```terraform init```
+* Create a ```tfvars.json``` file and fill in your details 
 ```
-    npm start
+{
+    "username": "<Your_Username>",
+    "password" : "<Your_Password>",
+    "globalaccount" : "<Your_Globalaccount_id",
+    "subaccount_id" : ""<Your_Subaccount_id>""
+}
+```
+* Deploy the module
+```
+terraform apply --var-file=tfvars.json 
 ```
 
-#### Pre-requisites:
 
-1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
+## Deploy the shell plugin to SAP BTP
 
+To follow this blog post you need to complete the following prerequestites
 
+* Navigate to the root folder of this repo ```cd tutorial-workzone-shell-plugin```
+* Install dependencies 
+```
+npm install
+```
+* Build the project
+```
+mbt build
+```
+* Log in to Cloud Foundry 
+```
+cf login --sso
+```
+* deploy the app
+```
+cf deploy ./mta_archives/mrtshellplugin_0.0.1.mtar  
+```
